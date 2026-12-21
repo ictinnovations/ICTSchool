@@ -78,6 +78,45 @@ Open source school management software with SMS and voice notifications built in
 -------------------
 * __teacher show dashboard attendance and teachers portion__
 
+#### Run with Docker
+-----------------------------------------
+A ready-to-run image is published on Docker Hub as
+[`ictinnovations/ictschool`](https://hub.docker.com/r/ictinnovations/ictschool) and on GHCR as
+`ghcr.io/ictinnovations/ictschool`. It needs only a MariaDB or MySQL database. The quickest start
+uses the compose file in this repository, which brings up both:
+
+```bash
+curl -O https://raw.githubusercontent.com/ictinnovations/ICTSchool/main/docker/production/compose.yml
+docker compose up -d
+```
+
+Open http://localhost:8080 after about 30 seconds, sign in as `admin` / `123456` and change that
+password. Change the database passwords in `compose.yml` before you store real student data.
+
+To use a database you already run, pass its details to the container:
+
+```bash
+docker run -d --name ictschool -p 8080:80 \
+  -e DB_HOST=your-db-host -e DB_DATABASE=ictschool \
+  -e DB_USERNAME=ictschool -e DB_PASSWORD=secret \
+  -e APP_URL=https://school.example.com \
+  -v ictschool-storage:/var/www/html/storage \
+  ictinnovations/ictschool
+```
+
+Every start runs the migrations and the seeder, both safe to repeat, so pulling a newer image and
+recreating the container is the whole upgrade. The first start creates the app key and the Passport
+keys and keeps them in the storage volume, with uploads and logs, so keep that volume. Any `APP_`,
+`DB_`, `MAIL_`, `SESSION_`, `CACHE_`, `QUEUE_` or `CRON_` variable is passed to the application.
+
+- `SUPER_ADMIN_LOGINS` (default `admin`): comma separated Admin logins that may also change the
+  grade system and the SMS and voice integration.
+- `SEED_DEMO_DATA=true` loads the sample students from `sql/` into an empty database.
+- `ICTSCHOOL_SCHEDULER=0` stops the built-in scheduler, if an outside cron runs
+  `php artisan schedule:run` instead.
+
+Put a TLS proxy such as Caddy, Traefik or nginx in front of it for anything beyond a local test.
+
 #### ICTSchool Installation
 -----------------------------------------
 System Dependencies

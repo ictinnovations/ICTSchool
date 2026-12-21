@@ -1,0 +1,22 @@
+# Pages that return a server error on a fresh install, found 2026-12-21 when the Docker image was added.
+# They predate the image (missing website models, undefined helper classes, old Input facade).
+# The Docker workflow fails on any server error NOT listed here. Delete a line once its page is fixed.
+/academicYear/list
+/api/user
+/attendance/student_report
+/create/marks
+/cron/invoices/months
+/dormitory/assignstd/list
+/fees/classreport
+/paper/list
+/site/about-content
+/site/about-content/images
+/site/dashboard
+/site/service
+/site/statistic
+/site/subscribe
+/site/testimonial
+/site/testimonial/create
+/slider
+/slider/create
+/tabulation
