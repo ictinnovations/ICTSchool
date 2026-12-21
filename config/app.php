@@ -126,4 +126,17 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Super administrators
+    |--------------------------------------------------------------------------
+    |
+    | Admin logins that may also change the grade system and the SMS and voice
+    | integration. Comma separated, set with SUPER_ADMIN_LOGINS in .env.
+    |
+    */
+
+    'super_admin_logins' => array_values(array_filter(array_map('trim',
+        explode(',', (string) env('SUPER_ADMIN_LOGINS', 'admin'))))),
+
 ];

@@ -27,4 +27,13 @@ class User extends Authenticatable
     protected $hidden = [
         'password', 'remember_token',
     ];
+
+    /**
+     * An Admin whose login is listed in SUPER_ADMIN_LOGINS (config app.super_admin_logins).
+     */
+    public function isSuperAdmin(): bool
+    {
+        return $this->group == 'Admin'
+            && in_array($this->login, config('app.super_admin_logins', []), true);
+    }
 }

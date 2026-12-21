@@ -15,7 +15,7 @@ class SuperAdmin
      */
     public function handle($request, Closure $next)
     {
-       if (Auth::user() &&  Auth::user()->group == 'Admin' && Auth::user()->login=='ictkashif') {
+       if (Auth::user() && Auth::user()->isSuperAdmin()) {
     
             return $next($request);
      }
